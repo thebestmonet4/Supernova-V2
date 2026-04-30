@@ -5,63 +5,226 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Games</title> <!-- change this to the title of the tab you want -->
     <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
+        * { box-sizing: border-box; }
+        html, body { height: 100%; }
         body {
-            font-family: Arial, sans-serif;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
             margin: 0;
             padding: 0;
-            background-color: #6a4c9c;
-            color: white;
+            color: #f4eefb;
+            min-height: 100vh;
+            background: radial-gradient(1200px 800px at 10% -10%, #6a3fb0 0%, transparent 60%),
+                        radial-gradient(1000px 700px at 110% 10%, #3d2266 0%, transparent 55%),
+                        linear-gradient(180deg, #1a0f2e 0%, #2a1a4a 100%);
+            background-attachment: fixed;
         }
         header {
-            background-color: #5e3b8f;
-            color: white;
-            padding: 20px 30px;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            background: rgba(26, 15, 46, 0.75);
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            padding: 16px 28px;
             display: flex;
-            justify-content: flex-end;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
         }
-        header button {
-            background-color: #7f5f9f;
-            border: none;
-            padding: 10px 20px;
-            color: white;
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+            font-size: 20px;
+            letter-spacing: 0.3px;
+        }
+        .brand-mark {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #b388ff 0%, #7c4dff 50%, #4a1d96 100%);
+            box-shadow: 0 6px 18px rgba(124, 77, 255, 0.45);
+            display: grid;
+            place-items: center;
+            color: #fff;
             font-size: 18px;
-            cursor: pointer;
-            border-radius: 5px;
-            margin-left: 20px;
         }
-        header button:hover {
-            background-color: #9b6fcf;
+        .brand-name {
+            background: linear-gradient(90deg, #fff 0%, #d8c2ff 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        nav.nav-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        nav.nav-buttons button {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 10px 18px;
+            color: #fff;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 10px;
+            transition: all 0.2s ease;
+        }
+        nav.nav-buttons button:hover {
+            background: rgba(179, 136, 255, 0.18);
+            border-color: rgba(179, 136, 255, 0.45);
+            transform: translateY(-1px);
+        }
+        nav.nav-buttons button.active {
+            background: linear-gradient(135deg, #7c4dff, #b388ff);
+            border-color: transparent;
+            box-shadow: 0 6px 16px rgba(124, 77, 255, 0.45);
+        }
+        .hero {
+            padding: 56px 28px 24px;
+            text-align: center;
+            max-width: 880px;
+            margin: 0 auto;
+        }
+        .hero h1 {
+            margin: 0 0 12px;
+            font-size: clamp(32px, 5vw, 52px);
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -0.5px;
+            background: linear-gradient(90deg, #fff 0%, #d8c2ff 50%, #b388ff 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .hero p {
+            margin: 0 0 24px;
+            color: #c9b9e6;
+            font-size: 17px;
+        }
+        .search-wrap {
+            position: relative;
+            max-width: 520px;
+            margin: 0 auto;
+        }
+        .search-wrap svg {
+            position: absolute;
+            top: 50%;
+            left: 16px;
+            transform: translateY(-50%);
+            width: 18px;
+            height: 18px;
+            color: #b6a3d8;
+            pointer-events: none;
+        }
+        #search {
+            width: 100%;
+            padding: 14px 18px 14px 44px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 14px;
+            color: #fff;
+            font-size: 15px;
+            font-family: inherit;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        #search::placeholder { color: #a690cc; }
+        #search:focus {
+            border-color: rgba(179,136,255,0.6);
+            box-shadow: 0 0 0 4px rgba(124, 77, 255, 0.18);
         }
         .section {
-            padding: 40px;
-            text-align: center;
-            background-color: #7f5f9f;
+            padding: 24px 28px 64px;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 18px;
         }
         .game-card {
-            display: inline-block;
-            width: 200px;
-            height: 250px;
-            background-color: #8e6ba7;
-            margin: 15px;
-            border-radius: 10px;
+            position: relative;
+            background: linear-gradient(180deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 100%);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 16px;
+            padding: 18px 14px 16px;
             cursor: pointer;
-            color: white;
+            color: #fff;
             text-align: center;
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+            overflow: hidden;
         }
-        .game-card img {
-            width: 100%;
-            height: 160px;
-            border-radius: 10px 10px 0 0;
+        .game-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(400px 200px at var(--mx, 50%) var(--my, 0%), rgba(179,136,255,0.18), transparent 60%);
+            opacity: 0;
+            transition: opacity 0.25s ease;
+            pointer-events: none;
+        }
+        .game-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(179,136,255,0.45);
+            box-shadow: 0 16px 40px -10px rgba(124, 77, 255, 0.45);
+            background: linear-gradient(180deg, rgba(179,136,255,0.12) 0%, rgba(124,77,255,0.04) 100%);
+        }
+        .game-card:hover::before { opacity: 1; }
+        .game-card .icon-wrap {
+            width: 72px;
+            height: 72px;
+            margin: 0 auto 12px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, rgba(179,136,255,0.25), rgba(124,77,255,0.1));
+            display: grid;
+            place-items: center;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+        .game-card .icon-wrap img {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
         }
         .game-card h3 {
+            margin: 0;
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 0.1px;
+        }
+        .game-card .play-pill {
+            display: inline-block;
             margin-top: 10px;
+            font-size: 11px;
+            font-weight: 600;
+            color: #d8c2ff;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(179,136,255,0.14);
+            border: 1px solid rgba(179,136,255,0.25);
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+        .empty {
+            text-align: center;
+            padding: 40px 0;
+            color: #b6a3d8;
+            display: none;
         }
         footer {
-            background-color: #5e3b8f;
-            color: white;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            background: rgba(26, 15, 46, 0.6);
+            color: #b6a3d8;
             text-align: center;
             padding: 20px 0;
+            font-size: 14px;
         }
         iframe.fullscreen {
             position: fixed;
@@ -71,6 +234,35 @@
             height: 100%;
             border: none;
             z-index: 1000;
+            background: #000;
+        }
+        .close-btn {
+            position: fixed;
+            top: 16px;
+            right: 16px;
+            z-index: 1001;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(20, 10, 35, 0.85);
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.15);
+            cursor: pointer;
+            font-size: 22px;
+            line-height: 1;
+            display: grid;
+            place-items: center;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+        .close-btn:hover { background: rgba(124, 77, 255, 0.85); transform: scale(1.05); }
+        @media (max-width: 600px) {
+            .hero { padding: 36px 20px 16px; }
+            .section { padding: 16px 18px 48px; }
+            .grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+            header { padding: 12px 16px; }
+            .brand-name { display: none; }
         }
     </style>
     <script>
@@ -79,45 +271,263 @@
             iframe.src = url;
             iframe.className = 'fullscreen';
             iframe.setAttribute('allowfullscreen', '');
-            document.body.appendChild(iframe);
+            iframe.setAttribute('allow', 'fullscreen; autoplay; gamepad; encrypted-media');
 
-            iframe.onclick = () => {
-                iframe.remove(); // closes the iframe once you click (remove this if not wanted)
+            const closeBtn = document.createElement('button');
+            closeBtn.className = 'close-btn';
+            closeBtn.setAttribute('aria-label', 'Close game');
+            closeBtn.textContent = '✕';
+            closeBtn.onclick = () => { iframe.remove(); closeBtn.remove(); document.removeEventListener('keydown', escHandler); };
+
+            const escHandler = (e) => {
+                if (e.key === 'Escape') { iframe.remove(); closeBtn.remove(); document.removeEventListener('keydown', escHandler); }
             };
+            document.addEventListener('keydown', escHandler);
+
+            document.body.appendChild(iframe);
+            document.body.appendChild(closeBtn);
         }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Hover spotlight effect
+            document.querySelectorAll('.game-card').forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const r = card.getBoundingClientRect();
+                    card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+                    card.style.setProperty('--my', `${e.clientY - r.top}px`);
+                });
+            });
+
+            // Live search
+            const search = document.getElementById('search');
+            const empty = document.getElementById('empty');
+            const cards = Array.from(document.querySelectorAll('.game-card'));
+            search.addEventListener('input', () => {
+                const q = search.value.trim().toLowerCase();
+                let visible = 0;
+                cards.forEach(c => {
+                    const name = c.dataset.name || '';
+                    const show = !q || name.includes(q);
+                    c.style.display = show ? '' : 'none';
+                    if (show) visible++;
+                });
+                empty.style.display = visible === 0 ? 'block' : 'none';
+            });
+        });
     </script>
 </head>
 <body>
     <header>
-        <button onclick="location.href='index.html'">Games</button>
-        <button onclick="location.href='apps.html'">Apps</button>
+        <div class="brand">
+            <div class="brand-mark">&#9733;</div>
+            <span class="brand-name">Game Hub</span>
+        </div>
+        <nav class="nav-buttons">
+            <button class="active" onclick="location.href='index.html'">Games</button>
+            <button onclick="location.href='apps.html'">Apps</button>
+        </nav>
     </header>
+
+    <section class="hero">
+        <h1>Play. Anywhere. Anytime.</h1>
+        <p>Pick a game and jump in &mdash; everything launches fullscreen in one click.</p>
+        <div class="search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+            <input id="search" type="text" placeholder="Search games..." autocomplete="off" />
+        </div>
+    </section>
+
     <div class="section">
-        <h2>Games</h2> <!-- change this to what you want above ur games -->
-        <div class="game-card" onclick="openFullscreen('https://krunker.io/')"> 
-            <img src="https://via.placeholder.com/200x160" alt="Krunker.io">
-            <h3>Krunker.io</h3>
+        <div class="grid" id="grid">
+            <!-- copy one of these cards to add a new game. update the onclick URL, the favicon domain, and the game name. -->
+            <div class="game-card" data-name="krunker.io" onclick="openFullscreen('https://krunker.io/')">
+                <div class="icon-wrap"><img src="https://www.google.com/s2/favicons?domain=krunker.io&sz=64" alt="Krunker.io"></div>
+                <h3>Krunker.io</h3>
+                <span class="play-pill">Play</span>
+            </div>
+            <div class="game-card" data-name="agar.io" onclick="openFullscreen('https://agar.io/')">
+                <div class="icon-wrap"><img src="https://www.google.com/s2/favicons?domain=agar.io&sz=64" alt="Agar.io"></div>
+                <h3>Agar.io</h3>
+                <span class="play-pill">Play</span>
+            </div>
+            <div class="game-card" data-name="slither.io" onclick="openFullscreen('https://slither.io/')">
+                <div class="icon-wrap"><img src="https://www.google.com/s2/favicons?domain=slither.io&sz=64" alt="Slither.io"></div>
+                <h3>Slither.io</h3>
+                <span class="play-pill">Play</span>
+            </div>
+            <div class="game-card" data-name="shell shockers" onclick="openFullscreen('https://shellshock.io/')">
+                <div class="icon-wrap"><img src="https://www.google.com/s2/favicons?domain=shellshock.io&sz=64" alt="Shell Shockers"></div>
+                <h3>Shell Shockers</h3>
+                <span class="play-pill">Play</span>
+            </div>
+            <div class="game-card" data-name="diep.io" onclick="openFullscreen('https://diep.io/')">
+                <div class="icon-wrap"><img src="https://www.google.com/s2/favicons?domain=diep.io&sz=64" alt="Diep.io"></div>
+                <h3>Diep.io</h3>
+                <span class="play-pill">Play</span>
+            </div>
+            <div class="game-card" data-name="run 3" onclick="openFullscreen('https://www.coolmathgames.com/0-run-3')">
+                <div class="icon-wrap"><img src="https://www.google.com/s2/favicons?domain=coolmathgames.com&sz=64" alt="Run 3"></div>
+                <h3>Run 3</h3>
+                <span class="play-pill">Play</span>
+            </div>
+            <div class="game-card" data-name="1v1.lol" onclick="openFullscreen('https://1v1.lol/')">
+                <div class="icon-wrap"><img src="https://www.google.com/s2/favicons?domain=1v1.lol&sz=64" alt="1v1.LOL"></div>
+                <h3>1v1.LOL</h3>
+                <span class="play-pill">Play</span>
+            </div>
+            <div class="game-card" data-name="smash karts" onclick="openFullscreen('https://smashkarts.io/')">
+                <div class="icon-wrap"><img src="https://www.google.com/s2/favicons?domain=smashkarts.io&sz=64" alt="Smash Karts"></div>
+                <h3>Smash Karts</h3>
+                <span class="play-pill">Play</span>
+            </div>
+            <div class="game-card" data-name="moto x3m" onclick="openFullscreen('https://www.crazygames.com/game/moto-x3m')">
+                <div class="icon-wrap"><img src="https://www.google.com/s2/favicons?domain=crazygames.com&sz=64" alt="Moto X3M"></div>
+                <h3>Moto X3M</h3>
+                <span class="play-pill">Play</span>
+            </div>
+            <div class="game-card" data-name="8 ball pool" onclick="openFullscreen('https://www.miniclip.com/games/8-ball-pool-multiplayer/en/')">
+                <div class="icon-wrap"><img src="https://www.google.com/s2/favicons?domain=miniclip.com&sz=64" alt="8 Ball Pool"></div>
+                <h3>8 Ball Pool</h3>
+                <span class="play-pill">Play</span>
+            </div>
+            <div class="game-card" data-name="paper.io" onclick="openFullscreen('https://paper-io.com/')">
+                <div class="icon-wrap"><img src="https://www.google.com/s2/favicons?domain=paper-io.com&sz=64" alt="Paper.io"></div>
+                <h3>Paper.io</h3>
+                <span class="play-pill">Play</span>
+            </div>
+            <div class="game-card" data-name="zombs.io" onclick="openFullscreen('https://zombs.io/')">
+                <div class="icon-wrap"><img src="https://www.google.com/s2/favicons?domain=zombs.io&sz=64" alt="Zombs.io"></div>
+                <h3>Zombs.io</h3>
+                <span class="play-pill">Play</span>
+            </div>
+            <div class="game-card" data-name="wings.io" onclick="openFullscreen('https://wings.io/')">
+                <div class="icon-wrap"><img src="https://www.google.com/s2/favicons?domain=wings.io&sz=64" alt="Wings.io"></div>
+                <h3>Wings.io</h3>
+                <span class="play-pill">Play</span>
+            </div>
+            <div class="game-card" data-name="surviv.io" onclick="openFullscreen('https://surviv.io/')">
+                <div class="icon-wrap"><img src="https://www.google.com/s2/favicons?domain=surviv.io&sz=64" alt="Surviv.io"></div>
+                <h3>Surviv.io</h3>
+                <span class="play-pill">Play</span>
+            </div>
+            <div class="game-card" data-name="tiny fishing" onclick="openFullscreen('https://www.coolmathgames.com/0-tiny-fishing')">
+                <div class="icon-wrap"><img src="https://www.google.com/s2/favicons?domain=coolmathgames.com&sz=64" alt="Tiny Fishing"></div>
+                <h3>Tiny Fishing</h3>
+                <span class="play-pill">Play</span>
+            </div>
+            <div class="game-card" data-name="2048" onclick="openFullscreen('https://2048game.com/')">
+                <div class="icon-wrap"><img src="https://www.google.com/s2/favicons?domain=2048game.com&sz=64" alt="2048"></div>
+                <h3>2048</h3>
+                <span class="play-pill">Play</span>
+            </div>
+
+            <!-- 20 new games -->
+            <div class="game-card" data-name="agma.io" onclick="openFullscreen('https://agma.io/')">
+                <div class="icon-wrap"><img src="https://www.google.com/s2/favicons?domain=agma.io&sz=64" alt="Agma.io"></div>
+                <h3>Agma.io</h3>
+                <span class="play-pill">Play</span>
+            </div>
+            <div class="game-card" data-name="bonk.io" onclick="openFullscreen('https://bonk.io/')">
+                <div class="icon-wrap"><img src="https://www.google.com/s2/favicons?domain=bonk.io&sz=64" alt="Bonk.io"></div>
+                <h3>Bonk.io</h3>
+                <span class="play-pill">Play</span>
+            </div>
+            <div class="game-card" data-name="taming.io" onclick="openFullscreen('https://taming.io/')">
+                <div class="icon-wrap"><img src="https://www.google.com/s2/favicons?domain=taming.io&sz=64" alt="Taming.io"></div>
+                <h3>Taming.io</h3>
+                <span class="play-pill">Play</span>
+            </div>
+            <div class="game-card" data-name="moomoo.io" onclick="openFullscreen('https://moomoo.io/')">
+                <div class="icon-wrap"><img src="https://www.google.com/s2/favicons?domain=moomoo.io&sz=64" alt="MooMoo.io"></div>
+                <h3>MooMoo.io</h3>
+                <span class="play-pill">Play</span>
+            </div>
+            <div class="game-card" data-name="defly.io" onclick="openFullscreen('https://defly.io/')">
+                <div class="icon-wrap"><img src="https://www.google.com/s2/favicons?domain=defly.io&sz=64" alt="Defly.io"></div>
+                <h3>Defly.io</h3>
+                <span class="play-pill">Play</span>
+            </div>
+            <div class="game-card" data-name="hole.io" onclick="openFullscreen('https://hole-io.com/')">
+                <div class="icon-wrap"><img src="https://www.google.com/s2/favicons?domain=hole-io.com&sz=64" alt="Hole.io"></div>
+                <h3>Hole.io</h3>
+                <span class="play-pill">Play</span>
+            </div>
+            <div class="game-card" data-name="skribbl.io" onclick="openFullscreen('https://skribbl.io/')">
+                <div class="icon-wrap"><img src="https://www.google.com/s2/favicons?domain=skribbl.io&sz=64" alt="Skribbl.io"></div>
+                <h3>Skribbl.io</h3>
+                <span class="play-pill">Play</span>
+            </div>
+            <div class="game-card" data-name="geometry dash" onclick="openFullscreen('https://geometrydashscratch.github.io/')">
+                <div class="icon-wrap"><img src="https://www.google.com/s2/favicons?domain=geometrydashscratch.github.io&sz=64" alt="Geometry Dash"></div>
+                <h3>Geometry Dash</h3>
+                <span class="play-pill">Play</span>
+            </div>
+            <div class="game-card" data-name="tetris" onclick="openFullscreen('https://tetris.com/play-tetris')">
+                <div class="icon-wrap"><img src="https://www.google.com/s2/favicons?domain=tetris.com&sz=64" alt="Tetris"></div>
+                <h3>Tetris</h3>
+                <span class="play-pill">Play</span>
+            </div>
+            <div class="game-card" data-name="chess.com" onclick="openFullscreen('https://www.chess.com/play')">
+                <div class="icon-wrap"><img src="https://www.google.com/s2/favicons?domain=chess.com&sz=64" alt="Chess.com"></div>
+                <h3>Chess.com</h3>
+                <span class="play-pill">Play</span>
+            </div>
+            <div class="game-card" data-name="lichess" onclick="openFullscreen('https://lichess.org/')">
+                <div class="icon-wrap"><img src="https://www.google.com/s2/favicons?domain=lichess.org&sz=64" alt="Lichess"></div>
+                <h3>Lichess</h3>
+                <span class="play-pill">Play</span>
+            </div>
+            <div class="game-card" data-name="cookie clicker" onclick="openFullscreen('https://orteil.dashnet.org/cookieclicker/')">
+                <div class="icon-wrap"><img src="https://www.google.com/s2/favicons?domain=orteil.dashnet.org&sz=64" alt="Cookie Clicker"></div>
+                <h3>Cookie Clicker</h3>
+                <span class="play-pill">Play</span>
+            </div>
+            <div class="game-card" data-name="little alchemy 2" onclick="openFullscreen('https://littlealchemy2.com/')">
+                <div class="icon-wrap"><img src="https://www.google.com/s2/favicons?domain=littlealchemy2.com&sz=64" alt="Little Alchemy 2"></div>
+                <h3>Little Alchemy 2</h3>
+                <span class="play-pill">Play</span>
+            </div>
+            <div class="game-card" data-name="papa's pizzeria" onclick="openFullscreen('https://www.coolmathgames.com/0-papas-pizzeria')">
+                <div class="icon-wrap"><img src="https://www.google.com/s2/favicons?domain=coolmathgames.com&sz=64" alt="Papa's Pizzeria"></div>
+                <h3>Papa's Pizzeria</h3>
+                <span class="play-pill">Play</span>
+            </div>
+            <div class="game-card" data-name="fireboy and watergirl" onclick="openFullscreen('https://www.coolmathgames.com/0-fireboy-and-watergirl-in-the-forest-temple')">
+                <div class="icon-wrap"><img src="https://www.google.com/s2/favicons?domain=coolmathgames.com&sz=64" alt="Fireboy and Watergirl"></div>
+                <h3>Fireboy & Watergirl</h3>
+                <span class="play-pill">Play</span>
+            </div>
+            <div class="game-card" data-name="vex 7" onclick="openFullscreen('https://www.coolmathgames.com/0-vex-7')">
+                <div class="icon-wrap"><img src="https://www.google.com/s2/favicons?domain=coolmathgames.com&sz=64" alt="Vex 7"></div>
+                <h3>Vex 7</h3>
+                <span class="play-pill">Play</span>
+            </div>
+            <div class="game-card" data-name="happy wheels" onclick="openFullscreen('https://totaljerkface.com/happy_wheels.html')">
+                <div class="icon-wrap"><img src="https://www.google.com/s2/favicons?domain=totaljerkface.com&sz=64" alt="Happy Wheels"></div>
+                <h3>Happy Wheels</h3>
+                <span class="play-pill">Play</span>
+            </div>
+            <div class="game-card" data-name="drift hunters" onclick="openFullscreen('https://drifthunters.io/')">
+                <div class="icon-wrap"><img src="https://www.google.com/s2/favicons?domain=drifthunters.io&sz=64" alt="Drift Hunters"></div>
+                <h3>Drift Hunters</h3>
+                <span class="play-pill">Play</span>
+            </div>
+            <div class="game-card" data-name="slope" onclick="openFullscreen('https://slope-game.com/')">
+                <div class="icon-wrap"><img src="https://www.google.com/s2/favicons?domain=slope-game.com&sz=64" alt="Slope"></div>
+                <h3>Slope</h3>
+                <span class="play-pill">Play</span>
+            </div>
+            <div class="game-card" data-name="basket random" onclick="openFullscreen('https://basketrandom.io/')">
+                <div class="icon-wrap"><img src="https://www.google.com/s2/favicons?domain=basketrandom.io&sz=64" alt="Basket Random"></div>
+                <h3>Basket Random</h3>
+                <span class="play-pill">Play</span>
+            </div>
         </div>
-        <div class="game-card" onclick="openFullscreen('https://agar.io/')">
-            <img src="https://via.placeholder.com/200x160" alt="Agar.io">
-            <h3>Agar.io</h3>
-        </div>
-        <div class="game-card" onclick="openFullscreen('https://slither.io/')">
-            <img src="https://via.placeholder.com/200x160" alt="Slither.io">
-            <h3>Slither.io</h3>
-        </div>
-        <div class="game-card" onclick="openFullscreen('https://shellshock.io/')">
-            <img src="https://via.placeholder.com/200x160" alt="Shell Shockers">
-            <h3>Shell Shockers</h3>
-        </div>
-        <div class="game-card" onclick="openFullscreen('https://diep.io/')">
-            <img src="https://via.placeholder.com/200x160" alt="Diep.io">
-            <h3>Diep.io</h3>
-            <!-- copy one of these to add new games, change link to wanted game, and img to a links favicon (icon on the tab) the alt will just show the text if img doesnt work (change the text to work as well) -->
-        </div>
+        <div class="empty" id="empty">No games match your search.</div>
     </div>
+
     <footer>
-        <p>&copy; 2024 insert website name here</p> 
+        <p>&copy; 2024 Game Hub &middot; Built for endless fun</p>
     </footer>
-</body> 
+</body>
 </html>
