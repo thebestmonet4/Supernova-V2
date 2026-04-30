@@ -4,72 +4,132 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Apps</title> <!-- change this to ur title of the tab -->
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
+        * { box-sizing: border-box; }
+        html, body { height: 100%; }
         body {
-            font-family: Arial, sans-serif;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
             margin: 0;
             padding: 0;
-            background-color: #6a4c9c;
-            color: white;
+            color: #f4eefb;
+            min-height: 100vh;
+            background: radial-gradient(1200px 800px at 10% -10%, #6a3fb0 0%, transparent 60%),
+                        radial-gradient(1000px 700px at 110% 10%, #3d2266 0%, transparent 55%),
+                        linear-gradient(180deg, #1a0f2e 0%, #2a1a4a 100%);
+            background-attachment: fixed;
         }
         header {
-            background-color: #5e3b8f;
-            color: white;
-            padding: 20px 30px;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            background: rgba(26, 15, 46, 0.75);
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            padding: 16px 28px;
             display: flex;
-            justify-content: flex-end;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
         }
-        header button {
-            background-color: #7f5f9f;
-            border: none;
-            padding: 10px 20px;
-            color: white;
-            font-size: 18px;
-            cursor: pointer;
-            border-radius: 5px;
-            margin-left: 20px;
+        .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 20px; letter-spacing: 0.3px; }
+        .brand-mark {
+            width: 34px; height: 34px; border-radius: 10px;
+            background: linear-gradient(135deg, #b388ff 0%, #7c4dff 50%, #4a1d96 100%);
+            box-shadow: 0 6px 18px rgba(124, 77, 255, 0.45);
+            display: grid; place-items: center; color: #fff; font-size: 18px;
         }
-        header button:hover {
-            background-color: #9b6fcf;
+        .brand-name {
+            background: linear-gradient(90deg, #fff 0%, #d8c2ff 100%);
+            -webkit-background-clip: text; background-clip: text; color: transparent;
         }
-        .section {
-            padding: 40px;
-            text-align: center;
-            background-color: #7f5f9f;
+        nav.nav-buttons { display: flex; gap: 10px; }
+        nav.nav-buttons button {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 10px 18px; color: #fff; font-size: 15px; font-weight: 600;
+            cursor: pointer; border-radius: 10px; transition: all 0.2s ease;
         }
+        nav.nav-buttons button:hover {
+            background: rgba(179, 136, 255, 0.18);
+            border-color: rgba(179, 136, 255, 0.45);
+            transform: translateY(-1px);
+        }
+        nav.nav-buttons button.active {
+            background: linear-gradient(135deg, #7c4dff, #b388ff);
+            border-color: transparent;
+            box-shadow: 0 6px 16px rgba(124, 77, 255, 0.45);
+        }
+        .hero { padding: 56px 28px 24px; text-align: center; max-width: 880px; margin: 0 auto; }
+        .hero h1 {
+            margin: 0 0 12px; font-size: clamp(32px, 5vw, 52px); font-weight: 800;
+            line-height: 1.1; letter-spacing: -0.5px;
+            background: linear-gradient(90deg, #fff 0%, #d8c2ff 50%, #b388ff 100%);
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+        }
+        .hero p { margin: 0; color: #c9b9e6; font-size: 17px; }
+        .section { padding: 24px 28px 64px; max-width: 1280px; margin: 0 auto; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 18px; }
         .app-card {
-            display: inline-block;
-            width: 200px;
-            height: 250px;
-            background-color: #8e6ba7;
-            margin: 15px;
-            border-radius: 10px;
-            cursor: pointer;
-            color: white;
-            text-align: center;
+            position: relative;
+            background: linear-gradient(180deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 100%);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 16px;
+            padding: 18px 14px 16px;
+            cursor: pointer; color: #fff; text-align: center;
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
         }
-        .app-card img {
-            width: 100%;
-            height: 160px;
-            border-radius: 10px 10px 0 0;
+        .app-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(179,136,255,0.45);
+            box-shadow: 0 16px 40px -10px rgba(124, 77, 255, 0.45);
+            background: linear-gradient(180deg, rgba(179,136,255,0.12) 0%, rgba(124,77,255,0.04) 100%);
         }
-        .app-card h3 {
-            margin-top: 10px;
+        .app-card .icon-wrap {
+            width: 72px; height: 72px; margin: 0 auto 12px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, rgba(179,136,255,0.25), rgba(124,77,255,0.1));
+            display: grid; place-items: center;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+        .app-card .icon-wrap img { width: 40px; height: 40px; border-radius: 8px; }
+        .app-card h3 { margin: 0; font-size: 15px; font-weight: 600; }
+        .app-card .play-pill {
+            display: inline-block; margin-top: 10px; font-size: 11px; font-weight: 600;
+            color: #d8c2ff; padding: 4px 10px; border-radius: 999px;
+            background: rgba(179,136,255,0.14); border: 1px solid rgba(179,136,255,0.25);
+            text-transform: uppercase; letter-spacing: 0.6px;
         }
         footer {
-            background-color: #5e3b8f;
-            color: white;
-            text-align: center;
-            padding: 20px 0;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            background: rgba(26, 15, 46, 0.6);
+            color: #b6a3d8; text-align: center; padding: 20px 0; font-size: 14px;
         }
         iframe.fullscreen {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            border: none;
-            z-index: 1000;
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            border: none; z-index: 1000; background: #000;
+        }
+        .close-btn {
+            position: fixed; top: 16px; right: 16px; z-index: 1001;
+            width: 44px; height: 44px; border-radius: 50%;
+            background: rgba(20, 10, 35, 0.85); color: #fff;
+            border: 1px solid rgba(255,255,255,0.15);
+            cursor: pointer; font-size: 22px; line-height: 1;
+            display: grid; place-items: center;
+            backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+        .close-btn:hover { background: rgba(124, 77, 255, 0.85); transform: scale(1.05); }
+        @media (max-width: 600px) {
+            .hero { padding: 36px 20px 16px; }
+            .section { padding: 16px 18px 48px; }
+            .grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+            header { padding: 12px 16px; }
+            .brand-name { display: none; }
         }
     </style>
     <script>
@@ -78,44 +138,73 @@
             iframe.src = url;
             iframe.className = 'fullscreen';
             iframe.setAttribute('allowfullscreen', '');
-            document.body.appendChild(iframe);
+            iframe.setAttribute('allow', 'fullscreen; autoplay; encrypted-media');
 
-            iframe.onclick = () => {
-                iframe.remove(); // closes iframe on click, delete if not wanted
+            const closeBtn = document.createElement('button');
+            closeBtn.className = 'close-btn';
+            closeBtn.setAttribute('aria-label', 'Close');
+            closeBtn.textContent = '✕';
+            closeBtn.onclick = () => { iframe.remove(); closeBtn.remove(); document.removeEventListener('keydown', escHandler); };
+
+            const escHandler = (e) => {
+                if (e.key === 'Escape') { iframe.remove(); closeBtn.remove(); document.removeEventListener('keydown', escHandler); }
             };
+            document.addEventListener('keydown', escHandler);
+
+            document.body.appendChild(iframe);
+            document.body.appendChild(closeBtn);
         }
     </script>
 </head>
 <body>
     <header>
-        <button onclick="location.href='index.html'">Games</button>
-        <button onclick="location.href='apps.html'">Apps</button>
+        <div class="brand">
+            <div class="brand-mark">&#9733;</div>
+            <span class="brand-name">Game Hub</span>
+        </div>
+        <nav class="nav-buttons">
+            <button onclick="location.href='index.html'">Games</button>
+            <button class="active" onclick="location.href='apps.html'">Apps</button>
+        </nav>
     </header>
+
+    <section class="hero">
+        <h1>Apps in Fullscreen</h1>
+        <p>Quick access to the apps you use every day.</p>
+    </section>
+
     <div class="section">
-        <h2>Full-Screen Apps</h2>
-        <div class="app-card" onclick="openFullscreen('https://web.whatsapp.com/')">
-            <img src="https://via.placeholder.com/200x160" alt="WhatsApp Web">
-            <h3>WhatsApp Web</h3>
-        </div>
-        <div class="app-card" onclick="openFullscreen('https://discord.com/app')">
-            <img src="https://via.placeholder.com/200x160" alt="Discord">
-            <h3>Discord</h3>
-        </div>
-        <div class="app-card" onclick="openFullscreen('https://www.youtube.com/')">
-            <img src="https://via.placeholder.com/200x160" alt="YouTube">
-            <h3>YouTube</h3>
-        </div>
-        <div class="app-card" onclick="openFullscreen('https://www.openai.com/chatgpt')">
-            <img src="https://via.placeholder.com/200x160" alt="ChatGPT">
-            <h3>ChatGPT</h3>
-        </div>
-        <div class="app-card" onclick="openFullscreen('https://www.google.com/drive/')">
-            <img src="https://via.placeholder.com/200x160" alt="Google Drive">
-            <h3>Google Drive</h3>
+        <div class="grid">
+            <div class="app-card" onclick="openFullscreen('https://web.whatsapp.com/')">
+                <div class="icon-wrap"><img src="https://www.google.com/s2/favicons?domain=whatsapp.com&sz=64" alt="WhatsApp Web"></div>
+                <h3>WhatsApp Web</h3>
+                <span class="play-pill">Open</span>
+            </div>
+            <div class="app-card" onclick="openFullscreen('https://discord.com/app')">
+                <div class="icon-wrap"><img src="https://www.google.com/s2/favicons?domain=discord.com&sz=64" alt="Discord"></div>
+                <h3>Discord</h3>
+                <span class="play-pill">Open</span>
+            </div>
+            <div class="app-card" onclick="openFullscreen('https://www.youtube.com/')">
+                <div class="icon-wrap"><img src="https://www.google.com/s2/favicons?domain=youtube.com&sz=64" alt="YouTube"></div>
+                <h3>YouTube</h3>
+                <span class="play-pill">Open</span>
+            </div>
+            <div class="app-card" onclick="openFullscreen('https://www.openai.com/chatgpt')">
+                <div class="icon-wrap"><img src="https://www.google.com/s2/favicons?domain=openai.com&sz=64" alt="ChatGPT"></div>
+                <h3>ChatGPT</h3>
+                <span class="play-pill">Open</span>
+            </div>
+            <div class="app-card" onclick="openFullscreen('https://www.google.com/drive/')">
+                <div class="icon-wrap"><img src="https://www.google.com/s2/favicons?domain=drive.google.com&sz=64" alt="Google Drive"></div>
+                <h3>Google Drive</h3>
+                <span class="play-pill">Open</span>
+            </div>
         </div>
     </div>
+
     <footer>
-        <p>&copy; 2024 insert website name</p>
+        <p>&copy; 2024 Game Hub &middot; Built for endless fun</p>
     </footer>
 </body>
 </html>
